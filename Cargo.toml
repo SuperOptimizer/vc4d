@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "vc4d-core",
+    "vc4d-c3d",
+    "vc4d-render",
+    "vc4d-server",
+    "vc4d-client",
+    "vc4d-cli",
+    "vc4d-py",
+    "vc4d-desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0"
+
+[workspace.dependencies]
+# Core
+serde = { version = "1", features = ["derive"] }
+ndarray = "0.16"
+nalgebra = "0.33"
+thiserror = "2"
+bytemuck = { version = "1", features = ["derive"] }
+rmp-serde = "1"
+image = { version = "0.25", features = ["tiff"] }
+lz4_flex = "0.11"
+
+# Render
+wgpu = "29"
+
+# Server
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "compression-gzip", "trace"] }
+
+# Client WASM
+wasm-bindgen = "0.2"
+web-sys = "0.3"
+wasm-bindgen-futures = "0.4"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# DB
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Shared
+log = "0.4"
+uuid = { version = "1", features = ["v4"] }
+
+# Testing & Profiling
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1"
+insta = "1"
+tempfile = "3"
+
+# Internal
+vc4d-core = { path = "vc4d-core" }
+vc4d-render = { path = "vc4d-render" }
+vc4d-c3d = { path = "vc4d-c3d" }

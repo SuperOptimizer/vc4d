@@ -1,0 +1,36 @@
+[package]
+name = "vc4d-c3d"
+version.workspace = true
+edition.workspace = true
+description = "C3D codec: 3D DCT + dead-zone quantization + rANS entropy coding"
+
+[features]
+default = []
+# GPU-accelerated batch DCT via wgpu compute shaders (future phase)
+gpu = ["dep:wgpu"]
+# Async streaming pipeline via tokio (future phase)
+async = ["dep:tokio", "dep:futures"]
+# Rayon parallel batch compression (CPU fallback)
+parallel = ["dep:rayon"]
+
+[dependencies]
+thiserror.workspace = true
+bytemuck.workspace = true
+
+# Optional: enabled by feature flags
+wgpu = { workspace = true, optional = true }
+tokio = { version = "1", features = ["full"], optional = true }
+futures = { version = "0.3", optional = true }
+rayon = { version = "1", optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "codec"
+harness = false
+
+[[bench]]
+name = "dct"
+harness = false

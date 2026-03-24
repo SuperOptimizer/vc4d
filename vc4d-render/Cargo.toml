@@ -1,0 +1,17 @@
+[package]
+name = "vc4d-render"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vc4d-core.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+nalgebra.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+

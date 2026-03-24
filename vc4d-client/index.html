@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>vc4d</title>
+  <style>
+    body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="viewer" width="800" height="600"></canvas>
+  <script type="module">
+    import init, { init_viewer } from './pkg/vc4d_client.js';
+    await init();
+    const viewer = await init_viewer('viewer');
+
+    function frame() {
+      viewer.render();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

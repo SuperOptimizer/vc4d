@@ -1,0 +1,23 @@
+[package]
+name = "vc4d-desktop"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "vc4d-desktop"
+path = "src/main.rs"
+
+[dependencies]
+vc4d-core = { path = "../vc4d-core" }
+# Use egui's bundled wgpu (27.x) — egui-wgpu 0.33 requires wgpu ^27, not 29.
+# vc4d-render integration will be added once egui-wgpu tracks wgpu 29.
+wgpu = "27"
+winit = "0.30"
+egui = "0.33"
+egui-wgpu = "0.33"
+egui-winit = "0.33"
+clap.workspace = true
+log.workspace = true
+env_logger = "0.11"
+anyhow = "1"
+pollster = "0.3"

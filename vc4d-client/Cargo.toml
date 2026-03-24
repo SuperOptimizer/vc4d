@@ -1,0 +1,33 @@
+[package]
+name = "vc4d-client"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vc4d-core.workspace = true
+vc4d-render.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+wgpu = { version = "29", features = ["webgpu"] }
+log.workspace = true
+js-sys = "0.3"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+    "Window",
+    "Document",
+    "HtmlCanvasElement",
+    "Element",
+    "Request",
+    "RequestInit",
+    "Response",
+    "Headers",
+    "console",
+]

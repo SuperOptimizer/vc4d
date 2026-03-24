@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cargo *)",
+      "Bash(curl *)",
+      "Bash(target/debug/vc4d-*)",
+      "Bash(target/release/vc4d-*)",
+      "Bash(python3 *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(wc *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(du *)",
+      "Bash(kill *)",
+      "Bash(ps *)",
+      "Bash(sleep *)",
+      "Bash(mkdir *)",
+      "Bash(RUST_LOG=* *)",
+      "Bash(cd * && *)"
+    ]
+  }
+}

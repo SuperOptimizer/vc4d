@@ -1,0 +1,46 @@
+[package]
+name = "vc4d-core"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+s3 = ["dep:zarrs_object_store", "dep:object_store", "dep:tokio", "zarrs/async"]
+
+[dependencies]
+serde.workspace = true
+ndarray.workspace = true
+nalgebra.workspace = true
+thiserror.workspace = true
+bytemuck.workspace = true
+rmp-serde.workspace = true
+image.workspace = true
+lz4_flex.workspace = true
+log.workspace = true
+serde_json = "1"
+toml = "0.8"
+zarrs = { version = "0.23", default-features = false, features = ["ndarray", "blosc"] }
+zarrs_object_store = { version = "0.6", optional = true, features = ["aws"] }
+object_store = { version = "0.13", optional = true, features = ["aws"] }
+tokio = { version = "1", optional = true, features = ["rt"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = "1"
+zarrs_filesystem = "0.3"
+zarrs_http = "0.3"
+ureq = "3"
+tiff = "0.11"
+zstd = "0.13"
+
+[dev-dependencies]
+zarrs = { version = "0.23", default-features = false, features = ["ndarray"] }
+zarrs_filesystem = "0.3"
+tempfile.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+serde_json = "1"
+
+[[bench]]
+name = "interp"
+harness = false
+zarrs_http = "0.3"

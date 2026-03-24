@@ -1,0 +1,19 @@
+name: WASM
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  wasm-check:
+    name: WASM Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check -p vc4d-core --target wasm32-unknown-unknown
+      - run: cargo check -p vc4d-c3d --target wasm32-unknown-unknown

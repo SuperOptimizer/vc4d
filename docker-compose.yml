@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  vc4d-server:
+    build: .
+    ports:
+      - "3333:3333"
+    volumes:
+      - ./data:/data
+      - vc4d-db:/db
+    environment:
+      - RUST_LOG=info
+    command: ["--data", "/data", "--db", "/db/vc4d.db", "--port", "3333"]
+
+volumes:
+  vc4d-db:

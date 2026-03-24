@@ -1,0 +1,31 @@
+[package]
+name = "vc4d-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+vc4d-core.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json = "1"
+log.workspace = true
+env_logger = "0.11"
+clap.workspace = true
+rusqlite.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+reqwest = { version = "0.12", features = ["json"] }
+image.workspace = true
+base64 = "0.22"
+argon2 = "0.5"
+jsonwebtoken = "9"
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+criterion.workspace = true
+
